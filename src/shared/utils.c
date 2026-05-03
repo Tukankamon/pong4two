@@ -86,7 +86,7 @@ void setLiveState(State* state) {
   normalizeVec(&ballOrientation);
   Ball ball = (Ball){centrePoint, ballOrientation, BALL_RADIUS};
 
-  *state = (State){0, Live, ball, buildPlayer(Left), buildPlayer(Right), 0, 0};
+  *state = (State){0, Live, ball, buildPlayer(Left), buildPlayer(Right), 0, 0, 0};
 }
 
 void printState(State s) {
@@ -97,4 +97,5 @@ void printState(State s) {
   printf("Enemy not printed\n");
   printf("Countdown value: %i\n", s.countdownValue);
   printf("Countdown start: %du\n", s.countdownStart);
+  printf("Connected players: %i\n", s.connected);
 }

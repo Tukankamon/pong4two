@@ -3,8 +3,8 @@
 #define PORT (6060)
 #define SERVER_IP ("127.0.0.1")
 
-#define WIDTH (1280)
-#define HEIGHT (720)
+#define WIDTH (500)
+#define HEIGHT (100)
 #define SPEED (10.0f)
 #define BG_COLOR (RAYWHITE)
 #define TEXT_COLOR (LIGHTGRAY)
@@ -37,6 +37,7 @@ typedef struct {
   Rectangle enemy;
   int countdownValue;
   double countdownStart;
+  int connected; // number of connected players
 } State;
 
 float module (Vector2 v);
