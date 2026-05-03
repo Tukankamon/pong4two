@@ -1,5 +1,8 @@
 #include "raylib.h"
 
+#define PORT (6060)
+#define SERVER_IP ("127.0.0.1")
+
 #define WIDTH (1280)
 #define HEIGHT (720)
 #define SPEED (10.0f)
@@ -35,7 +38,6 @@ typedef struct {
   int countdownValue;
   double countdownStart;
 } State;
-extern const State defaultState;
 
 float module (Vector2 v);
 void normalizeVec (Vector2 *v);
@@ -52,3 +54,4 @@ void snapPaddle(Rectangle* paddle);
 void centreText(char* str, int fontSize, Color txtColor);
 float randomFloat();
 void setLiveState(State* state);
+void printState(State state);

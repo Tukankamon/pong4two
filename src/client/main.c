@@ -1,9 +1,13 @@
-#include "utils.h"
+#include "../shared/utils.h"
 
 #include "raylib.h"
 #include "stdlib.h"
 #include "time.h"
 #include "stdio.h"
+
+#include <unistd.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
 
 void whileAlive(State* state) {
   setLiveState(state);
@@ -80,9 +84,35 @@ void startMenu(State* state) {
   }
 }
 
+int sendToServer(State state) {
+  int sd = socket(AF_INET, SOCK_DGRAM, 0);
+  if (sd < 0) {
+      printf("Error in socket");
+      return 1;
+  }
+
+  struct sockaddr_in server_addr = {0};
+  server_addr.sin_family = AF_INET;
+  server_addr.sin_port = htons(PORT);
+  server_addr.sin_addr.s_addr = inet_addr(SERVER_IP);
+
+  ssize_t sent = sendto(sd, &state, sizeof(state), 0, (struct sockaddr *)&server_addr, sizeof(server_addr));
+  if (sent < 0) {
+      printf("Error in sendto");
+      return 1;
+  }
+
+  printf("Sent %zd bytes to %s:%d\n", sent, SERVER_IP, PORT);
+  close(sd);
+  return 0;
+}
+
 int main() {
   State state;
   setLiveState(&state); // To avoid garbage
+  
+  int result = sendToServer(state);
+
   state.mode = Start;
   srand(time(NULL)); // Seeding random numbers
 

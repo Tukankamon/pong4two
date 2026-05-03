@@ -3,6 +3,7 @@
 #include "math.h"
 #include "assert.h"
 #include "stdlib.h"
+#include "stdio.h"
 
 const Vector2 centrePoint = {(float)WIDTH/2, (float)HEIGHT/2};
 
@@ -86,4 +87,14 @@ void setLiveState(State* state) {
   Ball ball = (Ball){centrePoint, ballOrientation, BALL_RADIUS};
 
   *state = (State){0, Live, ball, buildPlayer(Left), buildPlayer(Right), 0, 0};
+}
+
+void printState(State s) {
+  printf("Bounces: %u\n", s.bounces);
+  printf("Mode (integer form): %i\n", s.mode);
+  printf("Ball not printed\n");
+  printf("Player not printed\n");
+  printf("Enemy not printed\n");
+  printf("Countdown value: %i\n", s.countdownValue);
+  printf("Countdown start: %du\n", s.countdownStart);
 }
